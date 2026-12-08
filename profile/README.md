@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.webp"><img src="assets/hero-dark.webp" width="800" alt="Lámina técnica de Nodistic, FIG. 04, Por qué Nodistic: un monolito dibujado en tramado de un bit dentro de una lámina con marcas de corte, junto al logotipo y el título «Una operación pequeña, con oficio.» Quien te cotiza es quien monta y quien responde después. Escríbeme a contacto@nodistic.com. Diagnóstico primero: sin costo y sin accesos. Escala 1:1, hablas con quien opera."></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.webp"><img src="assets/hero-dark.webp" width="800" alt="Lámina técnica de Nodistic, FIG. 04, Por qué Nodistic: un banco de trabajo dibujado en tramado de un bit, con un equipo de rack abierto y su tapa levantada que se deshace en píxeles, dentro de una lámina con marcas de corte, junto al logotipo y el título «Una operación pequeña, con oficio.» Quien te cotiza es quien monta y quien responde después. Escríbeme a contacto@nodistic.com. Diagnóstico primero: sin costo y sin accesos. Escala 1:1, hablas con quien opera."></picture>
 
 # Nodistic
 

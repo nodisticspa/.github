@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 PANEL=${DOT_STYLE:-$HOME/Work/dot-style}/scripts/panel.sh
 [[ -x $PANEL ]] || { echo "build.sh: $PANEL not found (set DOT_STYLE)" >&2; exit 1; }
 
-TEX=textures/operator-monolith-on-paper.png
+TEX=textures/workbench-on-paper.png
 URI="data:image/png;base64,$(base64 -w0 "$TEX")"
 trap 'rm -f .hero-light.html .hero-dark.html' EXIT
 for theme in light dark; do
