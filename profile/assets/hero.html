@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nodistic · org profile hero</title>
+<!--
+  Org profile hero for github.com/nodisticspa. 800 x 440 CSS px, rendered at 2x by build.sh
+  (data-theme="light" on paper, data-theme="dark" on ink). Lámina clara grammar: FIG line,
+  edge rulers, a plate with caps and crop marks, a scale bar and calibration marks.
+  The figure is the operator plate of FIG. 04 (reasonsSection in nodistic.com src/content.ts)
+  enlarged into a title block: the org, not the site. Every string comes from content.ts or
+  company.ts. The art is operator-monolith-on-paper.png copied byte for byte, shown at
+  186 x 252 CSS (2 device px per image px, integer scale, never shrunk); on ink it is the same
+  file used as a mask in pale (ink by ground, art.md).
+-->
+<style>
+@font-face {
+  font-family: "Unbounded";
+  font-weight: 200 900;
+  src: url("fonts/unbounded-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 900;
+  src: url("fonts/schibsted-grotesk-var.woff2") format("woff2");
+}
+
+:root {
+  --nd-paper: #ffffff;
+  --nd-ink: #0c0b0b;
+  --nd-ultra: #12078f;
+  --nd-pale: #c5c2eb;
+  --nd-offwhite: #eeeae4;
+  --nd-muted: #5b5650;
+  --nd-cal-r: #ff0000;
+  --nd-cal-g: #00ff00;
+  --nd-cal-b: #0000ff;
+}
+:root {
+  --nd-rule-soft: color-mix(in srgb, var(--nd-ultra) 42%, transparent);
+}
+:root {
+  --nd-w-rule: color-mix(in srgb, var(--nd-paper) 62%, transparent);
+}
+
+body[data-theme="light"] {
+  --ground: var(--nd-paper);
+  --text: var(--nd-ink);
+  --accent: var(--nd-ultra);
+  --quiet: var(--nd-muted);
+  --soft: var(--nd-rule-soft);
+  --cap-text: var(--nd-paper);
+}
+body[data-theme="dark"] {
+  --ground: var(--nd-ink);
+  --text: var(--nd-offwhite);
+  --accent: var(--nd-pale);
+  --quiet: var(--nd-pale);
+  --soft: var(--nd-w-rule);
+  --cap-text: var(--nd-ink);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 800px; height: 440px; overflow: hidden; background: var(--ground); }
+body {
+  font: 400 17px / 1.4 "Schibsted Grotesk", sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet { position: relative; width: 800px; height: 440px; }
+
+.lbl, .cap {
+  font: 600 13px / 1 "Schibsted Grotesk", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.lbl b { color: var(--accent); font-weight: 600; }
+
+/* Edge rulers: a rule down each side with ticks every 12 px and 120 px. */
+.edges {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--soft), var(--soft)) 12px 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--soft) 0 1px, transparent 1px 12px) 12px 0 / 5px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--soft) 0 1px, transparent 1px 120px) 12px 0 / 12px 100% no-repeat,
+    linear-gradient(var(--soft), var(--soft)) 787px 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--soft) 0 1px, transparent 1px 12px) 783px 0 / 5px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--soft) 0 1px, transparent 1px 120px) 776px 0 / 12px 100% no-repeat;
+}
+
+/* FIG line: number and label on a rule with end ticks, the count on the right. */
+.fig {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 34px;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--accent);
+  color: var(--quiet);
+}
+.fig::before, .fig::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 1px;
+  height: 11px;
+  background: var(--accent);
+}
+.fig::before { left: 0; }
+.fig::after { right: 0; }
+
+/* The plate: frame, figure cap, subject cap, crop marks. */
+.plate {
+  position: absolute;
+  left: 40px;
+  top: 92px;
+  width: 236px;
+  height: 308px;
+  border: 1px solid var(--accent);
+}
+.art {
+  position: absolute;
+  left: 25px;
+  bottom: 18px;
+  width: 186px;
+  height: 252px;
+  background: var(--accent);
+  -webkit-mask: url("textures/operator-monolith-on-paper.png") 0 0 / 186px 252px no-repeat;
+  mask: url("textures/operator-monolith-on-paper.png") 0 0 / 186px 252px no-repeat;
+  image-rendering: pixelated;
+}
+.cap { position: absolute; padding: 6px 8px; white-space: nowrap; }
+.cap--tl { top: -1px; left: -1px; background: var(--accent); color: var(--cap-text); }
+.cap--tr { top: -1px; right: -1px; border: 1px solid var(--accent); background: var(--ground); color: var(--accent); }
+.crop { position: absolute; width: 14px; height: 14px; border: 0 solid var(--accent); }
+.crop--tl { left: -8px; top: -8px; border-left-width: 1px; border-top-width: 1px; }
+.crop--tr { right: -8px; top: -8px; border-right-width: 1px; border-top-width: 1px; }
+.crop--bl { left: -8px; bottom: -8px; border-left-width: 1px; border-bottom-width: 1px; }
+.crop--br { right: -8px; bottom: -8px; border-right-width: 1px; border-bottom-width: 1px; }
+
+/* Title block on the right. */
+.block { position: absolute; left: 316px; right: 40px; top: 92px; bottom: 40px; display: flex; flex-direction: column; }
+.id { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.id svg { display: block; width: 175px; height: 40px; }
+.id .word { fill: var(--text); }
+/* The lockup is the kit's: nodistic-monograma-nombre.svg on paper, assets/brand/lockup-dark.svg
+   on ink. Both keep the ultra plate; only the name changes colour. */
+.dot-n { fill: var(--nd-ultra); }
+.id .lbl { color: var(--quiet); text-align: right; }
+
+h1 {
+  margin-top: 22px;
+  font: 800 31px / 1.08 "Unbounded", sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+h1 span { color: var(--accent); }
+.body { margin-top: 12px; color: var(--quiet); max-width: 25rem; }
+
+.rows { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--accent); }
+.rows div { padding: 10px 0 12px; }
+.rows div + div { padding-left: 16px; border-left: 1px solid var(--soft); }
+.rows .lbl { display: block; color: var(--quiet); }
+.rows p { margin-top: 8px; font: 600 15px / 1.2 "Schibsted Grotesk", sans-serif; color: var(--text); }
+
+.scale {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--soft);
+}
+.scale-bar { display: grid; grid-template-columns: repeat(8, 1fr); width: 120px; height: 10px; border: 1px solid var(--accent); }
+.scale-bar i:nth-child(odd) { background: var(--accent); }
+.scale b { font: 800 17px / 1 "Unbounded", sans-serif; letter-spacing: -0.02em; }
+.scale span { font-size: 15px; color: var(--quiet); }
+.marks { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.reg { width: 18px; height: 18px; fill: none; stroke: var(--accent); }
+.cal { display: flex; gap: 4px; }
+.cal i { width: 8px; height: 8px; }
+.cal__r { background: var(--nd-cal-r); }
+.cal__g { background: var(--nd-cal-g); }
+.cal__b { background: var(--nd-cal-b); }
+</style>
+</head>
+<body data-theme="light">
+<div class="sheet">
+  <div class="edges" aria-hidden="true"></div>
+
+  <p class="fig lbl"><span><b>FIG. 04</b> — Por qué Nodistic</span><span>04 / 07</span></p>
+
+  <div class="plate" aria-hidden="true">
+    <div class="art"></div>
+    <span class="cap cap--tl">FIG. 04</span>
+    <span class="cap cap--tr">Nodistic</span>
+    <i class="crop crop--tl"></i><i class="crop crop--tr"></i><i class="crop crop--bl"></i><i class="crop crop--br"></i>
+  </div>
+
+  <div class="block">
+    <div class="id">
+      <svg viewBox="20 27 420 96" role="img" aria-label="Nodistic">
+        <rect class="dot-n" x="20" y="27" width="96" height="96" rx="22"/>
+        <path d="M44.96 98.04 L44.96 51.96 L91.04 98.04 L91.04 51.96" fill="none" stroke="var(--nd-offwhite)" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="44.96" cy="98.04" r="7.20" fill="var(--nd-offwhite)"/>
+        <circle cx="44.96" cy="51.96" r="7.20" fill="var(--nd-offwhite)"/>
+        <circle cx="91.04" cy="98.04" r="7.20" fill="var(--nd-offwhite)"/>
+        <circle cx="91.04" cy="51.96" r="9.00" fill="var(--nd-pale)"/>
+        <path class="word" d="M145.688 99.0V59.904H153.608V76.68H152.888Q152.888 70.74000000000001 154.454 66.744Q156.02 62.748000000000005 159.17000000000002 60.714Q162.32 58.68 166.964 58.68H167.396Q174.416 58.68 178.016 63.19800000000001Q181.61599999999999 67.71600000000001 181.61599999999999 76.644V99.0H171.608V75.744Q171.608 72.144 169.538 69.912Q167.468 67.68 163.868 67.68Q160.196 67.68 157.946 69.96600000000001Q155.696 72.25200000000001 155.696 76.032V99.0Z M210.38 100.368Q205.232 100.368 201.272 98.71199999999999Q197.312 97.056 194.57600000000002 94.22999999999999Q191.84 91.404 190.436 87.804Q189.032 84.20400000000001 189.032 80.28V78.768Q189.032 74.772 190.49 71.118Q191.948 67.464 194.72000000000003 64.638Q197.49200000000002 61.812000000000005 201.452 60.17400000000001Q205.412 58.536 210.38 58.536Q215.38400000000001 58.536 219.32600000000002 60.17400000000001Q223.268 61.812000000000005 226.04000000000002 64.638Q228.812 67.464 230.27 71.118Q231.728 74.772 231.728 78.768V80.28Q231.728 84.20400000000001 230.324 87.804Q228.92000000000002 91.404 226.18400000000003 94.22999999999999Q223.448 97.056 219.488 98.71199999999999Q215.52800000000002 100.368 210.38 100.368ZM210.38 91.8Q214.052 91.8 216.572 90.19800000000001Q219.092 88.596 220.406 85.80600000000001Q221.72 83.016 221.72 79.524Q221.72 75.924 220.37 73.134Q219.02 70.344 216.48200000000003 68.72399999999999Q213.94400000000002 67.104 210.38 67.104Q206.852 67.104 204.296 68.72399999999999Q201.74 70.344 200.39000000000001 73.134Q199.04000000000002 75.924 199.04000000000002 79.524Q199.04000000000002 83.016 200.354 85.80600000000001Q201.668 88.596 204.20600000000002 90.19800000000001Q206.744 91.8 210.38 91.8Z M255.99200000000002 100.296Q251.852 100.296 248.414 98.784Q244.976 97.272 242.45600000000002 94.554Q239.936 91.836 238.568 88.2Q237.20000000000002 84.56400000000001 237.20000000000002 80.316V78.804Q237.20000000000002 74.592 238.514 70.938Q239.828 67.284 242.258 64.53Q244.68800000000002 61.776 248.09000000000003 60.228Q251.49200000000002 58.68 255.668 58.68Q260.276 58.68 263.786 60.66Q267.296 62.64 269.366 66.6Q271.43600000000004 70.56 271.652 76.536L268.7 73.116V46.440000000000005H278.708V99.0H270.788V82.404H272.516Q272.3 88.344 270.068 92.34Q267.836 96.336 264.20000000000005 98.316Q260.564 100.296 255.99200000000002 100.296ZM258.224 91.872Q261.176 91.872 263.606 90.53999999999999Q266.036 89.208 267.512 86.67Q268.988 84.132 268.988 80.64V77.76Q268.988 74.34 267.476 71.982Q265.964 69.624 263.51599999999996 68.364Q261.068 67.104 258.188 67.104Q254.984 67.104 252.5 68.67Q250.01600000000002 70.236 248.61200000000002 73.02600000000001Q247.20800000000003 75.816 247.20800000000003 79.56Q247.20800000000003 83.304 248.63000000000002 86.076Q250.05200000000002 88.848 252.55400000000003 90.36Q255.056 91.872 258.224 91.872Z M291.272 99.0V59.904H301.28V99.0ZM285.8 67.392V59.904H301.28V67.392ZM294.926 55.224000000000004Q291.99199999999996 55.224000000000004 290.58799999999997 53.694Q289.18399999999997 52.164 289.18399999999997 49.788000000000004Q289.18399999999997 47.412000000000006 290.5922857142857 45.882000000000005Q292.0005714285714 44.352000000000004 294.908 44.352000000000004Q297.86 44.352000000000004 299.246 45.882000000000005Q300.632 47.412000000000006 300.632 49.788000000000004Q300.632 52.164 299.246 53.694Q297.86 55.224000000000004 294.926 55.224000000000004Z M326.264 100.224Q318.164 100.224 313.61 96.822Q309.056 93.42 308.804 87.372H317.804Q318.02 89.388 320.054 91.02600000000001Q322.08799999999997 92.664 326.408 92.664Q329.972 92.664 332.114 91.368Q334.256 90.072 334.256 87.876Q334.256 85.932 332.63599999999997 84.78Q331.016 83.628 327.092 83.232L323.63599999999997 82.872Q317.084 82.188 313.55600000000004 79.146Q310.028 76.104 310.028 71.1Q310.028 67.068 312.044 64.332Q314.06 61.596000000000004 317.624 60.17400000000001Q321.188 58.752 325.796 58.752Q333.032 58.752 337.496 61.938Q341.96 65.124 342.176 71.244H333.176Q332.996 69.19200000000001 331.142 67.75200000000001Q329.288 66.31200000000001 325.724 66.31200000000001Q322.592 66.31200000000001 320.846 67.536Q319.1 68.76 319.1 70.74000000000001Q319.1 72.576 320.504 73.584Q321.908 74.592 325.076 74.952L328.532 75.312Q335.444 76.032 339.38599999999997 79.128Q343.328 82.224 343.328 87.516Q343.328 91.368 341.20399999999995 94.22999999999999Q339.08 97.092 335.246 98.658Q331.412 100.224 326.264 100.224Z M367.844 99.504Q362.44399999999996 99.504 358.952 98.1Q355.46 96.696 353.75 93.366Q352.03999999999996 90.036 352.03999999999996 84.348L352.07599999999996 48.888000000000005H361.436L361.4 84.96000000000001Q361.4 87.84 362.948 89.388Q364.496 90.936 367.376 90.936H373.496V99.504ZM345.848 67.248V59.904H373.496V67.248Z M383.072 99.0V59.904H393.08V99.0ZM377.6 67.392V59.904H393.08V67.392ZM386.726 55.224000000000004Q383.792 55.224000000000004 382.388 53.694Q380.984 52.164 380.984 49.788000000000004Q380.984 47.412000000000006 382.39228571428566 45.882000000000005Q383.8005714285714 44.352000000000004 386.708 44.352000000000004Q389.66 44.352000000000004 391.04600000000005 45.882000000000005Q392.432 47.412000000000006 392.432 49.788000000000004Q392.432 52.164 391.04600000000005 53.694Q389.66 55.224000000000004 386.726 55.224000000000004Z M421.196 100.368Q416.12 100.368 412.394 98.65799999999999Q408.668 96.948 406.202 94.05Q403.736 91.152 402.512 87.55199999999999Q401.288 83.952 401.288 80.208V78.84Q401.288 74.916 402.548 71.28Q403.808 67.644 406.31 64.78200000000001Q408.812 61.92 412.52 60.228Q416.228 58.536 421.124 58.536Q426.272 58.536 430.286 60.516000000000005Q434.3 62.496 436.712 66.024Q439.124 69.552 439.41200000000003 74.232H429.692Q429.332 71.244 427.154 69.21000000000001Q424.976 67.176 421.124 67.176Q417.812 67.176 415.634 68.75999999999999Q413.456 70.344 412.376 73.116Q411.296 75.888 411.296 79.524Q411.296 82.98 412.322 85.77000000000001Q413.348 88.56 415.544 90.144Q417.74 91.728 421.196 91.728Q423.824 91.728 425.696 90.792Q427.568 89.856 428.68399999999997 88.21799999999999Q429.8 86.58 430.052 84.456H439.772Q439.52 89.244 437.036 92.80799999999999Q434.552 96.372 430.466 98.37Q426.38 100.368 421.196 100.368Z"/>
+      </svg>
+      <p class="lbl">Infraestructura<br>y sistemas</p>
+    </div>
+
+    <h1>Una operación pequeña, <span>con oficio.</span></h1>
+    <p class="body">Quien te cotiza es quien monta y quien responde después.</p>
+
+    <div class="rows">
+      <div><span class="lbl">Escríbeme a</span><p>contacto@nodistic.com</p></div>
+      <div><span class="lbl">Diagnóstico primero</span><p>Sin costo y sin accesos.</p></div>
+    </div>
+
+    <div class="scale" aria-hidden="true">
+      <span class="scale-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <b>1:1</b><span>hablas con quien opera</span>
+      <span class="marks">
+        <svg class="reg" viewBox="0 0 22 22"><circle cx="11" cy="11" r="6"/><path d="M11 0v22M0 11h22"/></svg>
+        <span class="cal"><i class="cal__r"></i><i class="cal__g"></i><i class="cal__b"></i></span>
+      </span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

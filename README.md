@@ -1,0 +1,1 @@
+This repository holds the public profile of the [Nodistic](https://nodistic.com) GitHub organization: [`profile/README.md`](profile/README.md) and its hero images, rebuilt with [`profile/assets/build.sh`](profile/assets/build.sh).
